@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "staticdrive"
+version = "1.0.0"
+description = "Store files in error-corrected video static"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "opencv-python-headless>=4.9", "reedsolo==1.7.0", "zfec>=1.5"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+staticdrive = "staticdrive.cli:main"
+
+[tool.setuptools]
+packages = ["staticdrive", "staticdrive.web"]
+
+[tool.setuptools.package-data]
+"staticdrive.web" = ["*.css", "*.js", "*.html", "*.woff2", "*.txt", "*.svg"]
