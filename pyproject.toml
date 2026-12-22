@@ -16,4 +16,7 @@ test = ["pytest"]
 staticdrive = "staticdrive.cli:main"
 
 [tool.setuptools]
-packages = ["staticdrive"]
+packages = ["staticdrive", "staticdrive.web"]
+
+[tool.setuptools.package-data]
+"staticdrive.web" = ["*.css", "*.js", "*.html", "*.woff2", "*.txt", "*.svg"]

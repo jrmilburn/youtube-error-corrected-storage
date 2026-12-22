@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="/icon.svg" />
+    <title>Static Drive</title>
+    <link rel="stylesheet" href="/app.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>
+        <svg viewBox="0 0 28 28" width="29" height="29" aria-hidden="true">
+          <rect x="1" y="4" width="26" height="20" rx="4" fill="currentColor" />
+          <path
+            fill="#fafaf8"
+            d="M5 8h6v3H8v3H5zm9 0h3v3h-3zm6 0h3v6h-3zm-9 3h3v6h-3zm6 3h3v3h-3zM5 17h3v3H5zm9 0h3v3h-3zm6 0h3v3h-3z"
+          /></svg
+        >Static Drive
+      </h1>
+      <button id="present">
+        <svg viewBox="0 0 24 24">
+          <rect x="2" y="3" width="20" height="14" rx="2" />
+          <path d="M8 21h8m-4-4v4m-2-14 5 3-5 3z" /></svg
+        >Presentation <kbd>P</kbd>
+      </button>
+      <button popovertarget="keys" aria-label="Keyboard shortcuts">
+        <svg viewBox="0 0 24 24">
+          <rect x="2" y="5" width="20" height="14" rx="2" />
+          <path
+            d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8"
+          />
+        </svg>
+      </button>
+      <div id="keys" popover>
+        <strong>Keyboard shortcuts</strong>
+        <p>Play or pause <kbd>Space</kbd></p>
+        <p>Step one frame <kbd>← →</kbd></p>
+        <p>Presentation <kbd>P</kbd></p>
+        <p>Exit presentation <kbd>Esc</kbd></p>
+      </div>
+    </header>
+    <button id="exit">Exit presentation</button>
+    <main>
+      <section id="player" aria-label="Video player">
+        <div id="display">
+          <canvas width="240" height="135" aria-label="Sample static"></canvas>
+          <video playsinline hidden></video>
+          <button id="play-clip" hidden>
+            <svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20z" /></svg>
+            Play recovered video
+          </button>
+        </div>
+        <input
+          id="seek"
+          type="range"
+          min="0"
+          max="300"
+          value="0"
+          aria-label="Playback position"
+        />
+        <div class="controls">
+          <span id="time">0:00 / 0:10</span>
+          <button id="prev" aria-label="Previous frame">
+            <svg viewBox="0 0 24 24"><path d="M6 5v14M18 5 9 12l9 7z" /></svg>
+          </button>
+          <button id="play" aria-label="Play">
+            <svg viewBox="0 0 24 24">
+              <path id="glyph" d="M7 4 20 12 7 20z" />
+            </svg>
+          </button>
+          <button id="next" aria-label="Next frame">
+            <svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7z" /></svg>
+          </button>
+          <select id="speed" aria-label="Playback speed">
+            <option value=".25">0.25×</option>
+            <option value=".5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+          </select>
+        </div>
+        <div id="caption">Sample static</div>
+      </section>
+      <section id="panel" aria-label="File converter">
+        <div class="switch">
+          <button id="encode" aria-pressed="true">Encode</button>
+          <button id="decode" aria-pressed="false">Decode</button>
+        </div>
+        <input type="file" id="file" hidden />
+        <button id="drop">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"
+            />
+          </svg>
+          <strong id="prompt">Drop a file here</strong>
+          <span id="hint">or choose a file</span>
+        </button>
+        <div id="options">
+          <label
+            >Profile<select id="profile" aria-label="Encoding profile"></select
+          ></label>
+          <label
+            >Error correction
+            <select id="correction">
+              <option value="on" selected>On (default)</option>
+              <option value="off">Off</option>
+            </select>
+          </label>
+        </div>
+        <button class="primary" id="run">
+          <span>Encode</span
+          ><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+        </button>
+        <a class="primary" id="download" hidden download>Download</a>
+        <a id="download-only" hidden download>Download only</a>
+        <div id="status" role="status"></div>
+        <details hidden>
+          <summary>Verification details</summary>
+          <pre></pre>
+        </details>
+      </section>
+    </main>
+  </body>
+</html>
