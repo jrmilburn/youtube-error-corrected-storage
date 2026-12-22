@@ -12,5 +12,8 @@ dependencies = ["numpy>=1.26", "opencv-python-headless>=4.9", "reedsolo==1.7.0",
 [project.optional-dependencies]
 test = ["pytest"]
 
+[project.scripts]
+staticdrive = "staticdrive.cli:main"
+
 [tool.setuptools]
 packages = ["staticdrive"]
